@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Coinflare — a clear view of the top 20 cryptocurrencies. Live USD prices, market caps, volume, and 24-hour changes.">
+    <title>Coinflare — Crypto market dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f4bd50'/%3E%3Cpath d='M36 8 16 36h14l-3 20 22-30H35z' fill='%231e201e'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to market data</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="Coinflare home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12"/><path d="M23 6 10 23h9l-2 12 14-19h-9z"/></svg>
+          coinflare<span class="brand-dot">.</span>
+        </a>
+        <div class="header-meta">
+          <span class="market-label">CRYPTO MARKET / USD</span>
+          <p id="last-updated" aria-live="polite" aria-atomic="true">Last updated: waiting for data</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> YOUR MARKET SNAPSHOT</p>
+          <h1 id="page-title">The market. <span>In focus.</span></h1>
+          <p class="intro-copy">Twenty leading coins. One clear view.<br>Keep a pulse on crypto, without the noise.</p>
+        </div>
+        <div class="refresh-note"><span class="orbit" aria-hidden="true">↻</span><div><strong>Always in the loop</strong><p id="refresh-status">Refreshes every 60 seconds</p></div></div>
+      </section>
+
+      <section class="overview" aria-label="Top 20 market overview">
+        <div class="summary-card"><p>TRACKED MARKET CAP <span>TOP 20</span></p><strong id="summary-cap">—</strong><small>Combined value of tracked coins</small></div>
+        <div class="summary-card"><p>TRADING VOLUME <span>24H</span></p><strong id="summary-volume">—</strong><small>Across the tracked market</small></div>
+        <div class="summary-card breadth-card"><p>MARKET BREADTH <span>24H</span></p><strong id="summary-breadth">—</strong><small id="summary-breadth-detail">Waiting for market data</small></div>
+      </section>
+
+      <section class="market-section" aria-labelledby="market-heading">
+        <div class="market-toolbar">
+          <div class="section-title"><h2 id="market-heading">Market overview</h2><span class="currency-label">USD</span></div>
+          <div class="toolbar-controls">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+              <label class="visually-hidden" for="coin-search">Search coins by name or symbol</label>
+              <input id="coin-search" type="search" placeholder="Search name or symbol…" autocomplete="off" spellcheck="false" maxlength="100">
+            </div>
+            <button id="refresh-button" class="refresh-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.5-1L20 9M4 15l2.4 3A7 7 0 0 0 18 17"/></svg><span id="refresh-label">Refresh</span></button>
+          </div>
+        </div>
+
+        <div class="results-meta"><p id="results-count" aria-live="polite" aria-atomic="true">Loading top 20 coins…</p><span>Sorted by market cap</span></div>
+        <div id="error-banner" class="error-banner" aria-live="polite" aria-atomic="true"><p id="error-message"></p><button id="dismiss-error" type="button" aria-label="Dismiss error" hidden>×</button></div>
+        <div id="loading-status" class="loading-status" role="status" hidden>Fetching the latest market data…</div>
+        <ul id="coin-grid" class="coin-grid" aria-label="Cryptocurrency market data" aria-busy="true"></ul>
+        <div id="empty-state" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3 id="empty-title">No coins match your search</h3><p id="empty-description">Try another name or symbol from the top 20.</p></div>
+        <noscript><p class="noscript">Enable JavaScript to load Coinflare’s market data.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell"><p>Clarity in every market move.</p><p>Powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko API <span aria-hidden="true">↗</span></a><span class="footer-divider">/</span>Prices in USD</p></footer>
+  </body>
+</html>
