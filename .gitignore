@@ -1,0 +1,11 @@
+# Local tooling and operating-system files
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.vercel/
+.netlify/
+.env
+.env.*
